@@ -1,6 +1,6 @@
 # Hedgewars 64 Flatpak
 
-This branch builds a Hedgewars fork that supports **64 teams per match**, with **at most 4 hedgehogs per team** (256 total), **64 team colors**, a **bottom-anchored, horizontally centered multi-column team HUD**, a **five-second red turn arrow**, and **72 seeded teams** (64 human-playable plus 8 CPU) with nerdy team and hog names.
+This branch builds a Hedgewars fork that supports **64 teams per match**, with **at most 4 hedgehogs per team** (256 total), **64 team colors**, a **bottom-anchored, horizontally centered multi-column team HUD**, a **large red turn arrow for 10 seconds or until the hedgehog moves**, and **72 seeded teams** (64 human-playable plus 8 CPU) with nerdy team and hog names.
 
 ## Source
 
@@ -8,7 +8,7 @@ The source is the separate fork:
 
 - <https://github.com/yeoldegrove/hedgewars64>
 - base tag `1.0.3-64-base` at commit `36be8c2a8` (the exact official Hedgewars 1.0.3 source)
-- release tag `1.0.3-64.3` at commit `e02060e924aec1e672ca31354831c1044a9ffb84` (previous releases: `1.0.3-64.2` at `20b6d1150962e04ecdfe27846f0c4acb97f7b4c4`, `1.0.3-64.1` at `d9ad53b71e949379587800abf9f4b8567811b173`)
+- release tag `1.0.3-64.4` at commit `077ce5c73ffaea5b97d4ba4736e0727a26df4b76` (previous releases: `1.0.3-64.3` at `e02060e924aec1e672ca31354831c1044a9ffb84`, `1.0.3-64.2` at `20b6d1150962e04ecdfe27846f0c4acb97f7b4c4`, `1.0.3-64.1` at `d9ad53b71e949379587800abf9f4b8567811b173`)
 
 The manifest pins the release commit and branch. To update the source, commit the change on the fork, tag it, then update `commit:` (and `SOURCE_REF` in the workflow) in this repository.
 

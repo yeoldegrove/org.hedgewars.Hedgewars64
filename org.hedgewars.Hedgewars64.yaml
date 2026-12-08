@@ -525,8 +525,8 @@ modules:
     cleanup:
       - /share/pixmaps
     sources:
-      # Pinned to the hedgewars64 branch and tag 1.0.3-64.3 in the source fork.
+      # Pinned to the hedgewars64 branch and tag 1.0.3-64.4 in the source fork.
       - type: git
         url: https://github.com/yeoldegrove/hedgewars64.git
         branch: hedgewars64
-        commit: e02060e924aec1e672ca31354831c1044a9ffb84
+        commit: 077ce5c73ffaea5b97d4ba4736e0727a26df4b76
