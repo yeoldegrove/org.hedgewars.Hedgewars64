@@ -11,7 +11,7 @@ on:
 
 env:
   FLATPAK_ID: org.hedgewars.Hedgewars64
-  SOURCE_REF: 2b1778d85961aa80ceee4710157ef2778d0a13f2
+  SOURCE_REF: 3e988114580b78164a16a383ddfc5f0be17b7336
 
 jobs:
   source-check:
