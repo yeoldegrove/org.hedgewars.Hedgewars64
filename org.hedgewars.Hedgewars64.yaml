@@ -528,4 +528,4 @@ modules:
       # Pinned to tag 1.0.3-64.1 in the source fork.
       - type: git
         url: https://github.com/yeoldegrove/hedgewars64.git
-        ref: 9d0848178d2dff7530e619ee250f93f6709b55cd
+        ref: 2b1778d85961aa80ceee4710157ef2778d0a13f2

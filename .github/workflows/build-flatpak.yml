@@ -11,8 +11,25 @@ on:
 
 env:
   FLATPAK_ID: org.hedgewars.Hedgewars64
+  SOURCE_REF: 2b1778d85961aa80ceee4710157ef2778d0a13f2
 
 jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout packaging repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Hedgewars64 source
+        uses: actions/checkout@v4
+        with:
+          repository: yeoldegrove/hedgewars64
+          ref: ${{ env.SOURCE_REF }}
+          path: source
+
+      - name: Run Hedgewars64 consistency checks
+        run: python3 scripts/check-hedgewars64.py source
+
   build:
     runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     container:
