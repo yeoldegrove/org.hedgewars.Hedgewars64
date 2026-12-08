@@ -54,7 +54,18 @@ jobs:
           manifest-path: ${{ env.FLATPAK_ID }}.yaml
           cache-key: flatpak-builder-${{ matrix.arch }}-${{ github.sha }}
           arch: ${{ matrix.arch }}
-          upload-artifact: true
+          upload-artifact: false
+
+      - name: Verify Flatpak bundle
+        run: ls -l "$FLATPAK_ID.flatpak"
+
+      - name: Upload Flatpak artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FLATPAK_ID }}-${{ matrix.arch }}.flatpak
+          path: ${{ env.FLATPAK_ID }}.flatpak
+          if-no-files-found: error
+          retention-days: 14
 
   publish-github-release:
     runs-on: ubuntu-latest

@@ -27,3 +27,32 @@ flatpak run org.hedgewars.Hedgewars64
 ```
 
 The GitHub Actions workflow builds x86_64 and aarch64 and publishes `.flatpak` assets on release.
+
+## Download the Flatpak artifact
+
+Every successful workflow run on the `hedgewars64` branch uploads two GitHub Actions artifacts:
+
+- `org.hedgewars.Hedgewars64-x86_64.flatpak`
+- `org.hedgewars.Hedgewars64-aarch64.flatpak`
+
+To install the latest build:
+
+1. Open the repository's **Actions** tab and select **Build and Publish Flatpak**.
+2. Open the latest successful run on the `hedgewars64` branch.
+3. Download the artifact for your architecture under **Artifacts**.
+4. Unzip the downloaded artifact and install it:
+
+```bash
+unzip org.hedgewars.Hedgewars64-x86_64.flatpak.zip
+flatpak install --user ./org.hedgewars.Hedgewars64.flatpak
+flatpak run org.hedgewars.Hedgewars64
+```
+
+With the GitHub CLI, the x86_64 artifact can be downloaded directly:
+
+```bash
+gh run download --repo yeoldegrove/org.hedgewars.Hedgewars64 \
+  --name org.hedgewars.Hedgewars64-x86_64.flatpak
+```
+
+GitHub may require you to be signed in to download workflow artifacts. Published releases also attach the `.flatpak` bundles as release assets.
