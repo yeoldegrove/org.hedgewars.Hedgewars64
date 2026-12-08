@@ -84,6 +84,14 @@ jobs:
       - name: List Flatpak bundles
         run: find artifacts -type f -name '*.flatpak' -print
 
+      - name: Prepare release assets
+        run: |
+          mkdir -p release
+          for arch in x86_64 aarch64; do
+            cp "artifacts/${FLATPAK_ID}-${arch}.flatpak/${FLATPAK_ID}.flatpak" "release/${FLATPAK_ID}-${arch}.flatpak"
+          done
+          ls -l release
+
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         env:
@@ -98,7 +106,7 @@ jobs:
             - Source: `${{ env.SOURCE_REF }}`
             - Packaging commit: `${{ github.sha }}`
             - Workflow run: ${{ github.run_number }} (attempt ${{ github.run_attempt }})
-          files: artifacts/**/*.flatpak
+          files: release/*.flatpak
           fail_on_unmatched_files: true
           draft: false
           prerelease: true
