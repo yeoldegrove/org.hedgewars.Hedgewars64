@@ -1,4 +1,4 @@
-app-id: org.hedgewars.Hedgewars
+app-id: org.hedgewars.Hedgewars64
 runtime: org.kde.Platform
 runtime-version: 5.15-25.08
 sdk: org.kde.Sdk
@@ -525,13 +525,7 @@ modules:
     cleanup:
       - /share/pixmaps
     sources:
-      - type: archive
-        url: https://www.hedgewars.org/download/releases/hedgewars-src-1.0.3.tar.bz2
-        sha256: c5c1877c0bae1354c75d2b9527b6f9a9f79e99932e5d08b1f6f7de1708066130
-        # IMPORTANT: Manual update of hedgewars-appdata.patch required
-        x-checker-data:
-          type: html
-          url: https://www.hedgewars.org/download.html
-          pattern: href="(/download/releases/hedgewars-src-([\d.]+).tar[^"]*)"
-      - type: patch
-        path: hedgewars-appdata.patch
+      # Pinned to tag 1.0.3-64.1 in the source fork.
+      - type: git
+        url: https://github.com/yeoldegrove/hedgewars64.git
+        ref: 9d0848178d2dff7530e619ee250f93f6709b55cd

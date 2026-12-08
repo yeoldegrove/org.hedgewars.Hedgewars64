@@ -1,0 +1,29 @@
+# Hedgewars 64 Flatpak
+
+This branch builds a Hedgewars fork that supports **64 teams per match**, with **at most 4 hedgehogs per team** (256 total), **64 team colors**, a multi-column team HUD, and **72 seeded teams** (64 human-playable plus 8 CPU) with nerdy team and hog names.
+
+## Source
+
+The source is the separate fork:
+
+- <https://github.com/yeoldegrove/hedgewars64>
+- base tag `1.0.3-64-base` at commit `36be8c2a8` (the exact official Hedgewars 1.0.3 source)
+- release tag `1.0.3-64.1` at commit `9d0848178d2dff7530e619ee250f93f6709b55cd`
+
+The manifest pins the release commit. To update the source, commit the change on the fork, tag it, then update `ref:` in `org.hedgewars.Hedgewars64.yaml`.
+
+## Compatibility
+
+- Network protocol is bumped to **60**. Unpatched Hedgewars 1.0.3 clients cannot join these rooms.
+- Existing 8-hog team files load only the first 4 hogs.
+- Old 8-hog saves and demos are not compatible; regenerate them.
+
+## Build
+
+```bash
+git submodule update --init --recursive
+flatpak-builder --user --install --force-clean build-dir org.hedgewars.Hedgewars64.yaml
+flatpak run org.hedgewars.Hedgewars64
+```
+
+The GitHub Actions workflow builds x86_64 and aarch64 and publishes `.flatpak` assets on release.
