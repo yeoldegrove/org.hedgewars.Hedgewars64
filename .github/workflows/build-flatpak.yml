@@ -9,7 +9,7 @@ on:
 
 env:
   FLATPAK_ID: org.hedgewars.Hedgewars64
-  SOURCE_REF: d9ad53b71e949379587800abf9f4b8567811b173
+  SOURCE_REF: 20b6d1150962e04ecdfe27846f0c4acb97f7b4c4
 
 permissions:
   contents: write
