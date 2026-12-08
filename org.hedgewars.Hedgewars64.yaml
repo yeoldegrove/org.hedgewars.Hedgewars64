@@ -529,4 +529,4 @@ modules:
       - type: git
         url: https://github.com/yeoldegrove/hedgewars64.git
         branch: hedgewars64
-        commit: 3e988114580b78164a16a383ddfc5f0be17b7336
+        commit: d9ad53b71e949379587800abf9f4b8567811b173

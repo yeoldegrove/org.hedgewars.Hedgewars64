@@ -8,7 +8,7 @@ The source is the separate fork:
 
 - <https://github.com/yeoldegrove/hedgewars64>
 - base tag `1.0.3-64-base` at commit `36be8c2a8` (the exact official Hedgewars 1.0.3 source)
-- release tag `1.0.3-64.1` at commit `3e988114580b78164a16a383ddfc5f0be17b7336`
+- release tag `1.0.3-64.1` at commit `d9ad53b71e949379587800abf9f4b8567811b173`
 
 The manifest pins the release commit and branch. To update the source, commit the change on the fork, tag it, then update `commit:` (and `SOURCE_REF` in the workflow) in this repository.
 
