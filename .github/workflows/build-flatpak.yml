@@ -5,13 +5,14 @@ on:
     branches: [master, hedgewars64]
   pull_request:
     branches: [master, hedgewars64]
-  release:
-    types: [published]
   workflow_dispatch:
 
 env:
   FLATPAK_ID: org.hedgewars.Hedgewars64
   SOURCE_REF: 3e988114580b78164a16a383ddfc5f0be17b7336
+
+permissions:
+  contents: write
 
 jobs:
   source-check:
@@ -67,37 +68,38 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  publish-github-release:
+  publish-build-release:
     runs-on: ubuntu-latest
-    needs: [build]
-    if: github.event_name == 'release' && github.event.action == 'published'
+    needs: [build, source-check]
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/hedgewars64'
+    permissions:
+      contents: write
 
     steps:
       - name: Download all artifacts
         uses: actions/download-artifact@v4
+        with:
+          path: artifacts
 
-      - name: List downloaded files (for debugging)
-        run: |
-          echo "Downloaded files:"
-          find . -name "*.flatpak" -type f
-          ls -la
+      - name: List Flatpak bundles
+        run: find artifacts -type f -name '*.flatpak' -print
 
-      - name: Upload x86_64 flatpak to GitHub Release
-        uses: actions/upload-release-asset@v1
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: ${{ env.FLATPAK_ID }}-x86_64.flatpak/${{ env.FLATPAK_ID }}.flatpak
-          asset_name: ${{ env.FLATPAK_ID }}-x86_64.flatpak
-          asset_content_type: application/octet-stream
+          tag_name: hedgewars64-build-${{ github.run_number }}-${{ github.run_attempt }}
+          name: Hedgewars 64 build ${{ github.run_number }}.${{ github.run_attempt }}
+          target_commitish: ${{ github.sha }}
+          body: |
+            Automated Hedgewars 64 Flatpak build.
 
-      - name: Upload aarch64 flatpak to GitHub Release
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: ${{ env.FLATPAK_ID }}-aarch64.flatpak/${{ env.FLATPAK_ID }}.flatpak
-          asset_name: ${{ env.FLATPAK_ID }}-aarch64.flatpak
-          asset_content_type: application/octet-stream
+            - Source: `${{ env.SOURCE_REF }}`
+            - Packaging commit: `${{ github.sha }}`
+            - Workflow run: ${{ github.run_number }} (attempt ${{ github.run_attempt }})
+          files: artifacts/**/*.flatpak
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: true
+          make_latest: "false"
