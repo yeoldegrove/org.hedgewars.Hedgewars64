@@ -9,7 +9,7 @@ on:
 
 env:
   FLATPAK_ID: org.hedgewars.Hedgewars64
-  SOURCE_REF: 077ce5c73ffaea5b97d4ba4736e0727a26df4b76
+  SOURCE_REF: e237c459dfb01c486d0b0056bbd049a2b29cb2ce
 
 permissions:
   contents: write
@@ -92,22 +92,44 @@ jobs:
           done
           ls -l release
 
+      - name: Resolve source tag
+        id: source
+        run: |
+          set -euo pipefail
+          tag="$(git ls-remote --tags https://github.com/yeoldegrove/hedgewars64.git \
+            | awk -v sha="$SOURCE_REF" '$1 == sha && $2 ~ /\^\{\}$/ { sub(/refs\/tags\//, "", $2); sub(/\^\{\}$/, "", $2); print $2; exit }')"
+          if [ -z "$tag" ]; then
+            tag="$(git ls-remote --tags https://github.com/yeoldegrove/hedgewars64.git \
+              | awk -v sha="$SOURCE_REF" '$1 == sha { sub(/refs\/tags\//, "", $2); print $2; exit }')"
+          fi
+          if [ -n "$tag" ]; then
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+            echo "make_latest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${SOURCE_REF:0:12}" >> "$GITHUB_OUTPUT"
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+            echo "make_latest=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Source tag: ${tag:-none}"
+
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tag_name: hedgewars64-build-${{ github.run_number }}-${{ github.run_attempt }}
-          name: Hedgewars 64 build ${{ github.run_number }}.${{ github.run_attempt }}
+          name: Hedgewars 64 build ${{ github.run_number }}.${{ github.run_attempt }} (${{ steps.source.outputs.tag }})
           target_commitish: ${{ github.sha }}
           body: |
             Automated Hedgewars 64 Flatpak build.
 
             - Source: `${{ env.SOURCE_REF }}`
+            - Source tag: `${{ steps.source.outputs.tag }}`
             - Packaging commit: `${{ github.sha }}`
             - Workflow run: ${{ github.run_number }} (attempt ${{ github.run_attempt }})
           files: release/*.flatpak
           fail_on_unmatched_files: true
           draft: false
-          prerelease: true
-          make_latest: "false"
+          prerelease: ${{ steps.source.outputs.prerelease }}
+          make_latest: ${{ steps.source.outputs.make_latest }}
